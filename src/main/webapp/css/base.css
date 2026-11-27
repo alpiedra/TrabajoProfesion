@@ -8,11 +8,22 @@
   --shadow-card: 0 4px 24px rgba(13,92,110,0.13);
 }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-body { font-family:'DM Sans',sans-serif; background:var(--off-white); color:var(--dark); min-height:100vh; overflow:hidden; user-select:none; }
+body {
+  font-family:'DM Sans',sans-serif; color:var(--dark); min-height:100vh; min-height:100dvh;
+  overflow:hidden; user-select:none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(58,170,110,0.18), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(26,122,138,0.20), transparent 40%),
+    linear-gradient(160deg, #f2faf6 0%, #e4f1ee 100%);
+  background-attachment:fixed;
+}
+@media (max-height:600px) { body { overflow-y:auto; } }
 
 .phone {
-  width:390px; height:844px; margin:20px auto; background:var(--white);
-  border-radius:44px; box-shadow:0 30px 80px rgba(0,0,0,0.18),0 0 0 1px rgba(0,0,0,0.08);
+  width:390px; max-width:100%;
+  height:min(844px, calc(100vh - 24px)); height:min(844px, calc(100dvh - 24px)); min-height:560px;
+  margin:12px auto; background:var(--white);
+  border-radius:44px; box-shadow:0 30px 80px rgba(13,92,110,0.22),0 0 0 8px rgba(255,255,255,0.55),0 0 0 9px rgba(13,92,110,0.10);
   overflow:hidden; position:relative; display:flex; flex-direction:column;
 }
 .status-bar {
@@ -55,3 +66,22 @@ body { font-family:'DM Sans',sans-serif; background:var(--off-white); color:var(
   white-space:nowrap; cursor:pointer; transition:all 0.15s; flex-shrink:0;
 }
 .filter-chip.active { background:var(--teal); border-color:var(--teal); color:white; }
+
+/* ---- Adaptación: en un móvil real la app ocupa toda la pantalla ---- */
+@media (max-width:430px) {
+  body { background:var(--white); }
+  .phone { width:100%; height:100vh; height:100dvh; margin:0; border-radius:0; box-shadow:none; min-height:0; }
+  .status-bar { display:none; }
+}
+
+/* ---- Detalles ---- */
+.screen.active { animation:screenIn 0.35s ease both; }
+@keyframes screenIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.top-bar .top-title { background:linear-gradient(90deg,var(--teal),var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.menu-btn:hover { border-color:var(--teal-mid); background:var(--mint-soft); }
+.filter-chip:hover { border-color:var(--teal-mid); color:var(--teal); }
+.filter-chip.active:hover { color:white; }
+
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
