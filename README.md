@@ -72,7 +72,4 @@ app-paginas/
 ---
 
 <div align="center">
-
-Hecho con 💚 por [**@alpiedra**](https://github.com/alpiedra)
-
 </div>
