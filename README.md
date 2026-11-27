@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌿 Participación Social
+# Aplicación voluntariado
 
 **Prototipo web de una app para encontrar y organizar voluntariados cerca de ti**
 
@@ -14,24 +14,24 @@
 
 ---
 
-## ✨ ¿Qué es?
+## ¿Qué es?
 
 Un prototipo **estático** (sin build ni base de datos) con aspecto de aplicación móvil. Permite explorar voluntariados en un mapa, chatear, crear nuevas actividades y ganar puntos canjeables por recompensas.
 
 Los datos de ejemplo viven en `js/data/` y el estado (puntos, recompensas canjeadas, voluntariados creados) se guarda en el `localStorage` del navegador.
 
-## 📱 Pantallas
+## Pantallas
 
 | Página | Qué hace |
 |---|---|
-| 🗺️ `index.html` | Mapa con pines de voluntariados (se puede arrastrar) |
-| 🔎 `explorar.html` | Búsqueda y filtros por categoría |
-| 💬 `chats.html` | Conversaciones con organizaciones |
-| ➕ `crear.html` | Nuevo voluntariado: se coloca arrastrando un pin al mapa |
-| 👤 `perfil.html` | Perfil y actividad |
-| 🎁 `recompensas.html` | Catálogo de recompensas y canje con puntos |
+|  `index.html` | Mapa con pines de voluntariados (se puede arrastrar) |
+|  `explorar.html` | Búsqueda y filtros por categoría |
+|  `chats.html` | Conversaciones con organizaciones |
+|  `crear.html` | Nuevo voluntariado: se coloca arrastrando un pin al mapa |
+|  `perfil.html` | Perfil y actividad |
+|  `recompensas.html` | Catálogo de recompensas y canje con puntos |
 
-## 🚀 Cómo ejecutarlo
+##  Cómo ejecutarlo
 
 ### Opción rápida (sin servidor)
 Abre `src/main/webapp/index.html` con doble clic.
@@ -43,7 +43,7 @@ Abre `src/main/webapp/index.html` con doble clic.
 
 **Requisitos:** NetBeans 12+, JDK 11+ y un servidor de aplicaciones.
 
-## 🗂️ Estructura
+##  Estructura
 
 ```
 app-paginas/
@@ -62,15 +62,7 @@ app-paginas/
 - `js/main.js` gestiona los clics por delegación con `data-action` / `data-args`.
 - `js/state.js` guarda puntos y recompensas, y se mantiene entre páginas.
 
-## 🎨 Novedades de diseño
-
-- **Se adapta a la altura de la ventana**: ya no hace falta bajar el zoom al 80 %. En un móvil real ocupa toda la pantalla.
-- Fondo con degradado suave y marco más fino alrededor del móvil.
-- Animación de entrada al cambiar de pantalla.
-- Títulos con degradado, barra inferior con indicador de pestaña activa y efectos *hover*.
-- Respeta `prefers-reduced-motion` para quien prefiere menos animaciones.
-
-## 🛣️ Ideas para el futuro
+##  Ideas para el futuro
 
 - [ ] Sustituir `js/data/` por una API real
 - [ ] Cuentas de usuario y autenticación
