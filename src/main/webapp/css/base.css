@@ -1,0 +1,57 @@
+:root {
+  --teal: #0d5c6e; --teal-mid: #1a7a8a; --green: #3aaa6e; --green-light: #5cc98a;
+  --mint: #e8f5f0; --mint-soft: #f2faf6; --blue-deep: #0a4a5c;
+  --white: #ffffff; --off-white: #f7f9f8; --gray-light: #e8eceb;
+  --gray-mid: #9aaba8; --gray-text: #4a5e5a; --dark: #1a2e2b;
+  --nav-h: 68px; --top-h: 56px; --radius: 14px;
+  --shadow: 0 2px 16px rgba(13,92,110,0.10);
+  --shadow-card: 0 4px 24px rgba(13,92,110,0.13);
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { font-family:'DM Sans',sans-serif; background:var(--off-white); color:var(--dark); min-height:100vh; overflow:hidden; user-select:none; }
+
+.phone {
+  width:390px; height:844px; margin:20px auto; background:var(--white);
+  border-radius:44px; box-shadow:0 30px 80px rgba(0,0,0,0.18),0 0 0 1px rgba(0,0,0,0.08);
+  overflow:hidden; position:relative; display:flex; flex-direction:column;
+}
+.status-bar {
+  height:44px; background:var(--white); display:flex; align-items:center;
+  justify-content:space-between; padding:0 24px; font-size:12px; font-weight:600;
+  color:var(--dark); flex-shrink:0; position:relative; z-index:20;
+}
+.status-bar .notch {
+  width:120px; height:28px; background:var(--dark); border-radius:0 0 18px 18px;
+  position:absolute; top:0; left:50%; transform:translateX(-50%);
+}
+.status-icons { display:flex; gap:6px; align-items:center; }
+.top-bar {
+  height:var(--top-h); background:var(--white); display:flex; align-items:center;
+  justify-content:space-between; padding:0 20px; border-bottom:1px solid var(--gray-light);
+  flex-shrink:0; position:relative; z-index:15;
+}
+.top-bar .top-title { font-size:18px; font-weight:600; color:var(--dark); letter-spacing:-0.2px; }
+.menu-btn {
+  width:36px; height:36px; border-radius:10px; background:var(--off-white);
+  border:1.5px solid var(--gray-light); cursor:pointer; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:5px; transition:transform 0.15s,background 0.15s; padding:0;
+}
+.menu-btn:active { transform:scale(0.93); background:var(--gray-light); }
+.menu-btn.open { background:var(--mint); border-color:var(--teal); }
+.menu-btn span { display:block; width:18px; height:2px; background:var(--teal); border-radius:2px; transition:background 0.15s; }
+.menu-btn.open span { background:var(--teal); }
+
+/* SCREENS */
+.screen { flex:1; overflow:hidden; position:relative; display:none; flex-direction:column; }
+.screen.active { display:flex; }
+
+
+/* FILTER CHIPS (compartido: mapa y explorar) */
+.filter-row { display:flex; gap:6px; margin-top:8px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
+.filter-row::-webkit-scrollbar { display:none; }
+.filter-chip {
+  background:rgba(255,255,255,0.92); border:1.5px solid var(--gray-light); border-radius:20px;
+  padding:5px 13px; font-size:11px; font-weight:600; color:var(--gray-text);
+  white-space:nowrap; cursor:pointer; transition:all 0.15s; flex-shrink:0;
+}
+.filter-chip.active { background:var(--teal); border-color:var(--teal); color:white; }

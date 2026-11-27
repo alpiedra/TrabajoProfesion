@@ -1,0 +1,25 @@
+/* CREATE */
+#screen-create { background:var(--white); overflow-y:auto; scrollbar-width:none; }
+#screen-create::-webkit-scrollbar { display:none; }
+.create-header { padding:16px 20px 0; }
+.create-header h2 { font-size:20px; font-weight:600; margin-bottom:4px; }
+.create-header p { font-size:13px; color:var(--gray-mid); }
+.create-form { padding:16px 20px 24px; }
+.form-group { margin-bottom:14px; }
+.form-label { font-size:12px; font-weight:600; color:var(--gray-text); margin-bottom:6px; display:block; }
+.form-input { width:100%; border:1.5px solid var(--gray-light); border-radius:10px; padding:11px 13px; font-family:'DM Sans',sans-serif; font-size:14px; color:var(--dark); outline:none; background:var(--white); transition:border-color 0.15s; appearance:none; }
+.form-input:focus { border-color:var(--teal); }
+.form-input::placeholder { color:var(--gray-mid); }
+textarea.form-input { resize:none; height:72px; line-height:1.5; }
+.date-row { display:flex; gap:10px; }
+.date-row .form-group { flex:1; }
+.cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.cat-chip { border:1.5px solid var(--gray-light); border-radius:10px; padding:9px 6px; text-align:center; font-size:12px; font-weight:500; color:var(--gray-text); cursor:pointer; transition:all 0.15s; }
+.cat-chip.selected { border-color:var(--teal); background:var(--mint); color:var(--teal); font-weight:600; }
+.pts-display { background:var(--mint); border-radius:10px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+.pts-display span { font-size:13px; color:var(--teal); font-weight:500; }
+.pts-display strong { font-size:18px; color:var(--green); font-weight:700; }
+.btn-create { width:100%; background:var(--teal); color:white; border:none; border-radius:12px; padding:15px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; cursor:pointer; margin-top:8px; transition:background 0.15s,transform 0.1s; }
+.btn-create:active { background:var(--blue-deep); transform:scale(0.98); }
+
+.create-hint { font-size:11px; color:var(--gray-mid); text-align:center; margin-top:10px; line-height:1.4; }

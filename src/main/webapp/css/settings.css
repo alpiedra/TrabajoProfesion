@@ -1,0 +1,53 @@
+/* SETTINGS DROPDOWN */
+.settings-overlay {
+  position:absolute; inset:0; z-index:50; pointer-events:none;
+}
+.settings-overlay.open { pointer-events:auto; }
+.settings-backdrop {
+  position:absolute; inset:0; background:rgba(26,46,43,0);
+  transition:background 0.2s; pointer-events:none;
+}
+.settings-overlay.open .settings-backdrop {
+  background:rgba(26,46,43,0.18); pointer-events:auto;
+}
+.settings-panel {
+  position:absolute; top:108px; right:12px; width:230px;
+  background:var(--white); border-radius:16px; box-shadow:0 8px 32px rgba(13,92,110,0.18);
+  overflow:hidden; transform:translateY(-12px) scale(0.97); opacity:0;
+  transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1), opacity 0.15s;
+  pointer-events:none; transform-origin:top right;
+}
+.settings-overlay.open .settings-panel { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+
+.settings-user {
+  padding:14px 16px 12px; border-bottom:1px solid var(--gray-light);
+  display:flex; align-items:center; gap:10px;
+}
+.settings-avatar {
+  width:38px; height:38px; border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-mid),var(--green));
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-size:16px; font-weight:700; font-family:'DM Serif Display',serif; flex-shrink:0;
+}
+.settings-uname { font-size:14px; font-weight:600; color:var(--dark); }
+.settings-pts { font-size:11px; color:var(--green); font-weight:600; }
+
+.settings-item {
+  display:flex; align-items:center; gap:12px; padding:12px 16px;
+  cursor:pointer; transition:background 0.12s; font-size:14px; color:var(--dark);
+  border-bottom:1px solid var(--gray-light);
+}
+.settings-item:last-child { border-bottom:none; }
+.settings-item:active { background:var(--mint-soft); }
+.settings-item svg { color:var(--teal); flex-shrink:0; }
+.settings-item span { flex:1; }
+.settings-item .badge {
+  background:var(--teal); color:white; font-size:10px; font-weight:700;
+  padding:2px 7px; border-radius:20px;
+}
+.settings-divider { height:1px; background:var(--gray-light); margin:4px 0; }
+.settings-item.danger { color:#c0392b; }
+.settings-item.danger svg { color:#c0392b; }
+
+
+a.settings-item { text-decoration:none; color:var(--dark); }

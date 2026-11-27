@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nuevo voluntariado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/create.css">
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="notch"></div>
+    <div class="status-icons">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="4" width="3" height="7" rx="1"/><rect x="4" y="2" width="3" height="9" rx="1"/><rect x="8" y="0" width="3" height="11" rx="1"/><rect x="12" y="0" width="3" height="11" rx="1" opacity=".3"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4C5.6 2.4 3.5 3.4 2 5l-2-2C1.6 1.2 4.6 0 8 0s6.4 1.2 8 3L14 5c-1.5-1.6-3.6-2.6-6-2.6z"/><path d="M8 5.8c-1.5 0-2.8.6-3.8 1.5L2.4 5.5C3.8 4.3 5.8 3.5 8 3.5s4.2.8 5.6 2l-1.8 1.8C10.8 6.4 9.5 5.8 8 5.8z"/><circle cx="8" cy="10" r="2"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="currentColor" fill-opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <h1 class="top-title">Nuevo voluntariado</h1>
+    <button class="menu-btn" id="menu-btn" data-action="toggleSettings">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- SETTINGS DROPDOWN OVERLAY -->
+  <!-- SETTINGS DROPDOWN OVERLAY -->
+  <div class="settings-overlay" id="settings-overlay">
+    <div class="settings-backdrop" data-action="closeSettings"></div>
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-user">
+        <div class="settings-avatar" style="padding:0;overflow:hidden;background:none;"><img src="assets/img/avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></div>
+        <div>
+          <div class="settings-uname">Oihane</div>
+          <div class="settings-pts">320 puntos acumulados</div>
+        </div>
+      </div>
+      <a class="settings-item" href="perfil.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a class="settings-item" href="recompensas.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Mis recompensas</span>
+      </a>
+      <div class="settings-item" data-action="menuToast" data-args='["Actividad reciente"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Historial de actividad</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Notificaciones"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notificaciones</span>
+        <span class="badge">3</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Abriendo ajustes..."]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        <span>Ajustes de cuenta</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Privacidad y datos"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Privacidad</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Ayuda y soporte"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Ayuda</span>
+      </div>
+      <div class="settings-item danger" data-action="menuToast" data-args='["Sesión cerrada"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Cerrar sesión</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: CREATE -->
+  <div class="screen active" id="screen-create">
+    <div class="create-header"><h2>Nuevo voluntariado</h2><p>Organiza una actividad para tu comunidad</p></div>
+    <div class="create-form">
+      <div class="form-group"><label class="form-label">Nombre de la actividad</label><input type="text" class="form-input" id="f-title" placeholder="Ej: Limpieza del parque central"></div>
+      <div class="form-group"><label class="form-label">Descripción</label><textarea class="form-input" id="f-desc" placeholder="Describe en qué consiste la actividad..."></textarea></div>
+      <div class="date-row"><div class="form-group"><label class="form-label">Fecha</label><input type="date" class="form-input" id="f-date"></div><div class="form-group"><label class="form-label">Hora</label><input type="time" class="form-input" id="f-time"></div></div>
+      <div class="form-group"><label class="form-label">Ubicación</label><input type="text" class="form-input" id="f-place" placeholder="Dirección o lugar (opcional)"></div>
+      <div class="form-group"><label class="form-label">Plazas disponibles</label><input type="number" class="form-input" id="f-spots" placeholder="Nº de participantes" min="1" max="200"></div>
+      <div class="form-group"><label class="form-label">Categoría</label><div class="cat-grid"><div class="cat-chip" data-action="selectCat">Medioambiente</div><div class="cat-chip selected" data-action="selectCat">Social</div><div class="cat-chip" data-action="selectCat">Educación</div><div class="cat-chip" data-action="selectCat">Cultura</div><div class="cat-chip" data-action="selectCat">Deporte</div><div class="cat-chip" data-action="selectCat">Otro</div></div></div>
+      <div class="form-group"><label class="form-label">Puntos por participación</label><div class="pts-display"><span>Puntos asignados</span><strong>50 pts</strong></div></div>
+      <button class="btn-create" data-action="createActivity">Siguiente: situar en el mapa</button>
+      <p class="create-hint">En el siguiente paso arrastrarás tu voluntariado hasta su lugar en el mapa.</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a class="nav-btn" id="nav-map" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Mapa</span></a>
+    <a class="nav-btn" id="nav-chat" href="chats.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chats</span></a>
+    <a class="nav-center" href="crear.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></a>
+    <a class="nav-btn" id="nav-search" href="explorar.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Explorar</span></a>
+    <a class="nav-btn" id="nav-profile" href="perfil.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Perfil</span></a>
+  </nav>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/create.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

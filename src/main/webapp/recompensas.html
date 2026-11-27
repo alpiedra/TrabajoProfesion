@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Recompensas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="notch"></div>
+    <div class="status-icons">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="4" width="3" height="7" rx="1"/><rect x="4" y="2" width="3" height="9" rx="1"/><rect x="8" y="0" width="3" height="11" rx="1"/><rect x="12" y="0" width="3" height="11" rx="1" opacity=".3"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4C5.6 2.4 3.5 3.4 2 5l-2-2C1.6 1.2 4.6 0 8 0s6.4 1.2 8 3L14 5c-1.5-1.6-3.6-2.6-6-2.6z"/><path d="M8 5.8c-1.5 0-2.8.6-3.8 1.5L2.4 5.5C3.8 4.3 5.8 3.5 8 3.5s4.2.8 5.6 2l-1.8 1.8C10.8 6.4 9.5 5.8 8 5.8z"/><circle cx="8" cy="10" r="2"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2 2 0 0 0 0-4z" fill="currentColor" fill-opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <h1 class="top-title">Recompensas</h1>
+    <button class="menu-btn" id="menu-btn" data-action="toggleSettings">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- SETTINGS DROPDOWN OVERLAY -->
+  <!-- SETTINGS DROPDOWN OVERLAY -->
+  <div class="settings-overlay" id="settings-overlay">
+    <div class="settings-backdrop" data-action="closeSettings"></div>
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-user">
+        <div class="settings-avatar" style="padding:0;overflow:hidden;background:none;"><img src="assets/img/avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></div>
+        <div>
+          <div class="settings-uname">Oihane</div>
+          <div class="settings-pts">320 puntos acumulados</div>
+        </div>
+      </div>
+      <a class="settings-item" href="perfil.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Mi perfil</span>
+      </a>
+      <a class="settings-item" href="recompensas.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Mis recompensas</span>
+      </a>
+      <div class="settings-item" data-action="menuToast" data-args='["Actividad reciente"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Historial de actividad</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Notificaciones"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notificaciones</span>
+        <span class="badge">3</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Abriendo ajustes..."]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        <span>Ajustes de cuenta</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Privacidad y datos"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Privacidad</span>
+      </div>
+      <div class="settings-item" data-action="menuToast" data-args='["Ayuda y soporte"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Ayuda</span>
+      </div>
+      <div class="settings-item danger" data-action="menuToast" data-args='["Sesión cerrada"]'>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Cerrar sesión</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN: PROFILE -->
+  <div class="screen active" id="screen-profile">
+    <div class="profile-header">
+      <div class="profile-top"><div class="profile-avatar" style="padding:0;overflow:hidden;background:none;"><img src="assets/img/avatar.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></div><div><div class="profile-name">Oihane</div><div class="profile-sub">Logroño · Miembro desde 2024</div></div></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-value" id="pts-display">320</div><div class="stat-label">Puntos</div></div>
+        <div class="stat-box"><div class="stat-value">7</div><div class="stat-label">Actividades</div></div>
+        <div class="stat-box"><div class="stat-value">24h</div><div class="stat-label">Voluntariado</div></div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="profile-tabs">
+      <a class="profile-tab" id="tab-actividad" href="perfil.html">Actividad</a>
+      <a class="profile-tab active" id="tab-recompensas" href="recompensas.html">Recompensas</a>
+    </div>
+
+    <!-- TAB: RECOMPENSAS -->
+    <div class="profile-tab-content active" id="content-recompensas">
+      <div class="rewards-page">
+
+        <!-- Banner puntos -->
+        <div class="rewards-banner">
+          <div class="rewards-banner-pts">320 pts</div>
+          <div class="rewards-banner-label">Puntos disponibles</div>
+          <div class="rewards-banner-sub">Canjea tus puntos por recompensas de entidades colaboradoras</div>
+        </div>
+
+        <!-- Nota colaboración -->
+        <div class="collab-note">
+          <div class="collab-note-icon"></div>
+          <div class="collab-note-text"><strong>Colaboramos con organismos públicos y privados</strong> de La Rioja para ofrecerte recompensas reales por tu voluntariado.</div>
+        </div>
+
+        <!-- Categoría: Universidad -->
+        <div class="rewards-category">
+          
+          Educación & Universidad
+          <span class="reward-entity-badge">Univ. de La Rioja</span>
+        </div>
+
+        <div class="reward-list-card can-redeem" data-action="redeemReward" data-args='[250, "Crédito optativo UR (0.5 ECTS)"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon">
+  <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <rect width="72" height="72" fill="#f2faf6"/>
+    <g stroke="#0d5c6e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="36,20 58,30 36,40 14,30" fill="#e8f5f0"/>
+      <path d="M24,35 L24,47 Q36,53 48,47 L48,35"/>
+      <line x1="58" y1="30" x2="58" y2="44"/>
+      <circle cx="58" cy="46" r="2.5" fill="#3aaa6e" stroke="none"/>
+    </g>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">Crédito optativo UR (0,5 ECTS)</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Universidad de La Rioja</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill affordable">250 pts</span>
+                <button class="reward-redeem-btn active">Canjear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reward-list-card" data-action="redeemReward" data-args='[500, "Crédito optativo UR (1 ECTS)"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon">
+  <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <rect width="72" height="72" fill="#f2faf6"/>
+    <g stroke="#0d5c6e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="36,20 58,30 36,40 14,30" fill="#e8f5f0"/>
+      <path d="M24,35 L24,47 Q36,53 48,47 L48,35"/>
+      <line x1="58" y1="30" x2="58" y2="44"/>
+      <circle cx="58" cy="46" r="2.5" fill="#3aaa6e" stroke="none"/>
+    </g>
+  </svg>
+</div>      <div class="reward-list-info">
+              <div class="reward-list-title">Crédito optativo UR (1 ECTS)</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Universidad de La Rioja</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill expensive">500 pts</span>
+                <button class="reward-redeem-btn inactive" disabled>Faltan 180 pts</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoría: Cultura & Ocio -->
+        <div class="rewards-category">
+          
+          Cultura & Ocio
+          <span class="reward-entity-badge">Ayto. Logroño</span>
+        </div>
+
+        <div class="reward-list-card can-redeem" data-action="redeemReward" data-args='[150, "Entrada gratuita Parque Rioja Aventura"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon" style="background: var(--mint-soft);">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15 80 C 35 15, 45 85, 65 35 C 75 15, 85 45, 85 80" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M25 55 C 40 30, 50 75, 60 45" stroke="var(--teal-mid)" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+    <line x1="33" y1="52" x2="33" y2="80" stroke="var(--gray-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="51" y1="67" x2="51" y2="80" stroke="var(--gray-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="68" y1="30" x2="68" y2="80" stroke="var(--gray-mid)" stroke-width="1" stroke-dasharray="2 2"/>
+    <rect x="64" y="24" width="8" height="4" rx="1" transform="rotate(-22 64 24)" fill="var(--green)"/>
+    <line x1="10" y1="80" x2="90" y2="80" stroke="var(--teal)" stroke-width="1.5"/>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">Entrada gratuita Parque Rioja Aventura</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Diputación de La Rioja</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill affordable">150 pts</span>
+                <button class="reward-redeem-btn active">Canjear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reward-list-card" data-action="redeemReward" data-args='[300, "2 entradas Teatro Bretón de los Herreros"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon" style="background: var(--mint-soft);">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22 30 C22 20, 48 20, 48 30 C48 45, 44 58, 35 62 C26 58, 22 45, 22 30 Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="30" cy="32" r="1.5" fill="var(--teal)"/>
+    <circle cx="40" cy="32" r="1.5" fill="var(--teal)"/>
+    <path d="M29 44 Q35 50, 41 44" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M52 40 C52 32, 74 32, 74 40 C74 52, 70 63, 63 66 C56 63, 52 52, 52 40 Z" fill="none" stroke="var(--teal-mid)" stroke-width="1.5" stroke-linejoin="round" opacity="0.4"/>
+    <circle cx="59" cy="42" r="1.2" fill="var(--teal-mid)" opacity="0.4"/>
+    <circle cx="67" cy="42" r="1.2" fill="var(--teal-mid)" opacity="0.4"/>
+    <path d="M58 54 Q63 49, 68 54" stroke="var(--teal-mid)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">2 entradas Teatro Bretón de los Herreros</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Ayuntamiento de Logroño</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill expensive">300 pts</span>
+                <button class="reward-redeem-btn inactive" disabled>Faltan 80 pts</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reward-list-card" data-action="redeemReward" data-args='[200, "Acceso gratuito Museo de La Rioja"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon" style="background: var(--mint-soft);">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="28" y="22" width="44" height="5" rx="1" fill="var(--teal)"/>
+    <path d="M32 27 C34 33, 41 33, 43 27 C46 33, 54 33, 57 27 C59 33, 66 33, 68 27" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>
+    <rect x="37" y="32" width="26" height="42" fill="var(--mint)" stroke="var(--teal)" stroke-width="2"/>
+    <line x1="43" y1="35" x2="43" y2="71" stroke="var(--teal-mid)" stroke-width="1.2"/>
+    <line x1="50" y1="35" x2="50" y2="71" stroke="var(--teal-mid)" stroke-width="1.2"/>
+    <line x1="57" y1="35" x2="57" y2="71" stroke="var(--teal-mid)" stroke-width="1.2"/>
+    <rect x="33" y="74" width="34" height="5" rx="1" fill="var(--teal)"/>
+    <line x1="28" y1="79" x2="72" y2="79" stroke="var(--gray-text)" stroke-width="1.5"/>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">Acceso gratuito Museo de La Rioja (trimestral)</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Gobierno de La Rioja</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill affordable">200 pts</span>
+                <button class="reward-redeem-btn active">Canjear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoría: Transporte & Movilidad -->
+        <div class="rewards-category">
+          
+          Transporte & Movilidad
+          <span class="reward-entity-badge">La Rioja Bus</span>
+        </div>
+
+        <div class="reward-list-card can-redeem" data-action="redeemReward" data-args='[100, "Bono 10 viajes bus urbano Logroño"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon" style="background: var(--mint-soft);">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="18" y="28" width="64" height="42" rx="14" fill="var(--teal-mid)"/>
+    <path d="M18 52 H82 V58 C82 64, 76 66, 70 66 H30 C24 66, 18 64, 18 58 Z" fill="var(--teal)"/>
+    <rect x="25" y="35" width="10" height="11" rx="3" fill="var(--mint)"/>
+    <rect x="39" y="35" width="10" height="11" rx="3" fill="var(--mint)"/>
+    <rect x="53" y="35" width="10" height="11" rx="3" fill="var(--mint)"/>
+    <rect x="67" y="35" width="8" height="11" rx="2" fill="var(--mint)"/>
+    <circle cx="24" cy="59" r="2.5" fill="var(--green-light)"/>
+    <circle cx="34" cy="70" r="7" fill="var(--dark)"/>
+    <circle cx="34" cy="70" r="2.5" fill="var(--gray-light)"/>
+    <circle cx="66" cy="70" r="7" fill="var(--dark)"/>
+    <circle cx="66" cy="70" r="2.5" fill="var(--gray-light)"/>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">Bono 10 viajes bus urbano Logroño</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Autobuses de Logroño</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill affordable">100 pts</span>
+                <button class="reward-redeem-btn active">Canjear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reward-list-card" data-action="redeemReward" data-args='[400, "Abono mensual transporte La Rioja"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon">
+  <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <rect width="72" height="72" fill="#f2faf6"/>
+    <g stroke="#0d5c6e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="20" width="56" height="36" rx="6" fill="#e8f5f0"/>
+      <rect x="8" y="28" width="56" height="8" fill="rgba(13,92,110,0.07)" stroke="none"/>
+      <rect x="14" y="41" width="18" height="4" rx="2"/>
+      <path d="M44,39 Q48,34 44,29" stroke="#3aaa6e"/>
+      <path d="M49,41 Q55,34 49,28" stroke="#3aaa6e"/>
+    </g>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">Abono mensual transporte La Rioja</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Gobierno de La Rioja</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill expensive">400 pts</span>
+                <button class="reward-redeem-btn inactive" disabled>Faltan 80 pts</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categoría: Naturaleza & Turismo -->
+        <div class="rewards-category">
+          
+          Naturaleza & Turismo
+        </div>
+
+        <div class="reward-list-card" data-action="redeemReward" data-args='[600, "Fin de semana albergue de montaña"]'>
+          <div class="reward-list-card-inner">
+<div class="reward-list-icon">
+  <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <rect width="72" height="72" fill="#f2faf6"/>
+    <g stroke="#0d5c6e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="6,54 28,22 50,54" fill="#e8f5f0"/>
+      <polygon points="26,54 44,28 62,54" fill="#e8f5f0"/>
+      <rect x="30" y="42" width="14" height="12" rx="1" fill="#e8f5f0"/>
+      <line x1="30" y1="48" x2="44" y2="48"/>
+      <line x1="6" y1="54" x2="66" y2="54"/>
+    </g>
+  </svg>
+</div>            <div class="reward-list-info">
+              <div class="reward-list-title">Fin de semana en albergue de montaña</div>
+              <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Red Albergues Rioja</div>
+              <div class="reward-list-footer">
+                <span class="reward-cost-pill expensive">600 pts</span>
+                <button class="reward-redeem-btn inactive" disabled>Faltan 280 pts</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+       <div class="reward-list-card" data-action="redeemReward" data-args='[450, "Visita guiada bodega + cata privada"]'>
+  <div class="reward-list-card-inner">
+    <div class="reward-list-icon" style="background: var(--mint-soft);">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M47 18 H53 V35 L61 43 V78 H39 V43 L47 35 Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="48" y="13" width="4" height="5" rx="0.5" fill="var(--gray-mid)"/>
+        <path d="M40 50 H60 V77 H40 Z" fill="var(--teal-mid)" opacity="0.6"/>
+        <rect x="43" y="55" width="14" height="12" rx="1" fill="var(--white)" stroke="var(--teal)" stroke-width="1"/>
+        <line x1="46" y1="61" x2="54" y2="61" stroke="var(--green)" stroke-width="1.5"/>
+        <line x1="43" y1="45" x2="43" y2="72" stroke="var(--white)" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="reward-list-info">
+      <div class="reward-list-title">Visita guiada bodega + cata privada</div>
+      <div class="reward-list-entity"><span class="reward-list-entity-dot"></span>Rioja Wine Tour</div>
+      <div class="reward-list-footer">
+        <span class="reward-cost-pill expensive">450 pts</span>
+        <button class="reward-redeem-btn inactive" disabled>Faltan 130 pts</button>
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a class="nav-btn" id="nav-map" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Mapa</span></a>
+    <a class="nav-btn" id="nav-chat" href="chats.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chats</span></a>
+    <a class="nav-center" href="crear.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></a>
+    <a class="nav-btn" id="nav-search" href="explorar.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Explorar</span></a>
+    <a class="nav-btn active" id="nav-profile" href="perfil.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Perfil</span></a>
+  </nav>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
